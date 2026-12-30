@@ -16,4 +16,14 @@ env-clean:
 	else \
 		echo " cancel";\
 	fi 
+migrate-create:
+	@if [ -z "$(seq)" ]; then\
+		echo "Add at the end seq argument.for example:make migrate-create seq=test1";\
+		exit 1;\
+	fi;\
 
+	docker compose run --rm todoapp-migrate \
+		create\
+		-ext sql\
+		-dir /migrations \
+		-seq "$(seq)" 
